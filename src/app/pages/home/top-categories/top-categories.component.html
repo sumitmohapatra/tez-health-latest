@@ -1,0 +1,79 @@
+<!-- Card Blog -->
+<div class="max-w-[85rem] px-4 py-2 sm:px-6 lg:px-4 mx-auto" [ngClass]="!limit ? 'sm:py-4' : ''">
+  <!-- Title -->
+  <div class="mb-4 lg:mb-6 flex justify-center" *ngIf="!limit">
+    <div class="relative w-full md:w-1/2">
+      <span class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+        <!-- Search icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.65 4.65a7.5 7.5 0 0012 12z" />
+        </svg>
+      </span>
+
+      <input type="text" placeholder="Search categories..." [(ngModel)]="searchText" class="w-full border border-gray-300 rounded-xl py-3 px-5 pl-12 text-sm
+         shadow-sm focus:outline-none focus:ring-2 focus:ring-tezblue" />
+
+    </div>
+  </div>
+
+  <div class=" mx-auto text-center flex justify-between mb-4 lg:mb-4 align-items-center">
+    <h2 class="text-xl font-bold md:text-xl md:leading-tight dark:text-white">{{ limit ? 'Top Categories' : 'Service Categories' }}</h2>
+    <div *ngIf="limit">
+      <a routerLink="/categories" class="inline-flex items-center cursor-pointer
+        gap-x-1 text-lg font-semibold text-tezblue dark:text-tezblue
+               hover:underline hover:text-tezblue dark:hover:text-tezblue transition">
+        View All
+        <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- End Title -->
+
+  <!-- Grid -->
+  <!-- Grid -->
+  <div class="grid grid-cols-3 lg:grid-cols-5 gap-4">
+    <!-- Card -->
+    <a class="group flex flex-col focus:outline-hidden"  *ngFor="let category of displayedCategories 
+           | filterByText: searchText : ['name', 'description']"
+      [routerLink]="['/products', category.categoryId]">
+
+      <!-- IMAGE (reduced height) -->
+      <div class="relative pt-[70%] rounded-xl overflow-hidden cursor-pointer">
+        <img class="size-full absolute top-0 start-0 object-cover rounded-xl 
+                 group-hover:scale-105 group-focus:scale-105 
+                 transition-transform duration-500 ease-in-out" [src]="category.imageUrl" alt="{{ category.name }}">
+      </div>
+
+      <!-- CONTENT -->
+      <div class="mt-3 text-center cursor-pointer">
+
+        <!-- Title -->
+        <h3 class="text-md font-bold text-gray-800 
+          group-hover:text-gray-600 
+          dark:text-neutral-300 dark:group-hover:text-white">
+          {{category.name}}
+        </h3>
+
+        <!-- Subtitle (time) -->
+        <p class="text-sm mt-1 flex items-center justify-center gap-1 text-gray-600 font-medium dark:text-neutral-300">
+          <span>⚡</span> {{category.description}}
+        </p>
+
+      </div>
+    </a>
+  </div>
+  <!-- End Grid -->
+
+  <!-- End Grid -->
+</div>
+<!-- End Card Blog -->
