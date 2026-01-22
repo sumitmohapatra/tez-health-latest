@@ -47,4 +47,9 @@ export class DataContextService {
   scheduleCallback(formDetails:any){
     return this.http.post<any>(`${environment.baseUrl}tez/BookingFormDetail`,formDetails);
   }
+
+  fetchProductDetailsById(productId:string){
+    return this.http.get<any>(`${environment.baseUrl}tez/FetchProductsDetailsById?productid=${productId}`);
+  }
+
 }

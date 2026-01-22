@@ -16,29 +16,31 @@ import { DataContextService } from '../../../services/data-context.service';
 export class ProductDetailsComponent {
   product!: Product;
   selectedVariant!: ProductVariant;
-  products:Product[] = [];
+  products: Product[] = [];
 
   constructor(
     private route: ActivatedRoute,
     private dataContext: DataContextService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-     this.route.paramMap.subscribe(params => {
-      const productId  = params.get('productId');
+    this.route.paramMap.subscribe(params => {
+      const productId = params.get('productId');
       const categoryId = params.get('categoryId');
-      this.loadProduct(productId!,categoryId!);
+      this.loadProduct(productId!, categoryId!);
     });
   }
 
-  loadProduct(productId: string,categoryId:string) {
-     this.dataContext.fetchProductsByCategory(categoryId).subscribe(res => {
-      this.products = res?.data.filter((p:Product) => p.productId !== productId);
-      this.product = res?.data.find((p:Product) => p.productId === productId)!;
+  loadProduct(productId: string, categoryId: string) {
+    this.dataContext.fetchProductDetailsById(productId).subscribe(res => {
+      this.product = res?.data;
 
       if (this.product?.variants?.length) {
         this.selectedVariant = this.product.variants[0];
       }
+    })
+    this.dataContext.fetchProductsByCategory(categoryId).subscribe(res => {
+      this.products = res?.data.filter((p: Product) => p.productId !== productId);
     });
   }
 }
